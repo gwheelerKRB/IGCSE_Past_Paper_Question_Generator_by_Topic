@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KRB IGCSE Computer Science Practice Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__brand">
+        <div class="brand-pill">KRB Themed Revision Studio</div>
+        <h1>KRB IGCSE Computer Science Practice Generator</h1>
+        <p>
+          Search by topic, keyword, or abbreviation such as <strong>data rep</strong>, <strong>binary</strong>,
+          <strong>logic gates</strong>, or <strong>network security</strong> to instantly build a five-question practice set.
+        </p>
+      </div>
+      <div class="hero__panel">
+        <div class="panel-card">
+          <span class="panel-label">Designed for practice</span>
+          <ul class="hero__features">
+            <li>5 varied questions per search</li>
+            <li>Interactive answer boxes and selectors</li>
+            <li>Reveal answers or mark scheme guidance</li>
+            <li>Export to Word or print as PDF</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="controls card">
+        <div class="controls__top">
+          <div>
+            <p class="eyebrow">Topic Search</p>
+            <h2>Build a practice set in seconds</h2>
+          </div>
+          <button id="generate-random" class="button button--ghost" type="button">Surprise Me</button>
+        </div>
+
+        <form id="search-form" class="search-grid">
+          <label class="field">
+            <span>Topic or keyword</span>
+            <input id="search-input" name="search" type="text" placeholder="e.g. data representation, binary, CPU, phishing">
+          </label>
+
+          <label class="field">
+            <span>Difficulty focus</span>
+            <select id="difficulty-filter" name="difficulty">
+              <option value="all">All levels</option>
+              <option value="foundation">Foundation</option>
+              <option value="core">Core</option>
+              <option value="challenge">Challenge</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Question mix</span>
+            <select id="question-count" name="count">
+              <option value="5">5 questions</option>
+              <option value="7">7 questions</option>
+              <option value="10">10 questions</option>
+            </select>
+          </label>
+
+          <div class="actions">
+            <button class="button" type="submit">Generate Practice</button>
+            <button id="clear-work" class="button button--ghost" type="button">Reset</button>
+          </div>
+        </form>
+
+        <div class="quick-tags" id="quick-tags"></div>
+
+        <div class="search-support">
+          <article class="support-card">
+            <p class="eyebrow">Smart Search</p>
+            <h3>Keyword matching that thinks like a topic list</h3>
+            <p id="search-family">Searches such as <strong>hex</strong>, <strong>binary</strong>, <strong>sound</strong>, or <strong>validation</strong> will pull from the wider matching topic family.</p>
+          </article>
+          <article class="support-card support-card--stats">
+            <p class="eyebrow">Question Bank</p>
+            <h3 id="bank-size">0 questions available</h3>
+            <p id="bank-match">Search to see how many questions match your topic.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="summary-grid">
+        <article class="summary card">
+          <p class="eyebrow">Current Set</p>
+          <h3 id="set-title">Ready for your first search</h3>
+          <p id="set-summary">Search a topic to create a balanced worksheet with a mark total, answer spaces, and sample responses.</p>
+        </article>
+
+        <article class="summary card">
+          <p class="eyebrow">Student Progress</p>
+          <h3 id="progress-label">0 of 0 answered</h3>
+          <div class="progress-bar" aria-hidden="true">
+            <div id="progress-fill" class="progress-bar__fill"></div>
+          </div>
+          <p id="progress-note">Answer boxes, tick boxes, and dropdowns update this automatically.</p>
+        </article>
+
+        <article class="summary card summary--accent">
+          <p class="eyebrow">Teacher Tools</p>
+          <div class="teacher-actions">
+            <button id="reveal-answers" class="button button--light" type="button">Reveal Answers</button>
+            <button id="hide-answers" class="button button--ghost-light" type="button">Hide Answers</button>
+            <button id="export-word" class="button button--light" type="button">Download Word</button>
+            <button id="print-pdf" class="button button--ghost-light" type="button">Print / Save PDF</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="results-layout">
+        <aside class="topics card">
+          <div class="topics__header">
+            <p class="eyebrow">Popular Topics</p>
+            <h3>Jump straight in</h3>
+          </div>
+          <div id="topic-list" class="topic-list"></div>
+        </aside>
+
+        <section class="worksheet card">
+          <div class="worksheet__header">
+            <div>
+              <p class="eyebrow">Student Worksheet</p>
+              <h2 id="worksheet-heading">No questions generated yet</h2>
+            </div>
+            <div class="worksheet__meta">
+              <span id="question-total">0 questions</span>
+              <span id="mark-total">0 marks</span>
+            </div>
+          </div>
+
+          <div class="worksheet-toolbar">
+            <div>
+              <p class="eyebrow">Quick Navigation</p>
+              <p class="toolbar-copy">Jump between questions and keep track of what has been completed.</p>
+            </div>
+            <div id="question-nav" class="question-nav"></div>
+          </div>
+
+          <div id="empty-state" class="empty-state">
+            <h3>Start with a topic search</h3>
+            <p>Try <strong>binary</strong>, <strong>sound</strong>, <strong>CPU</strong>, <strong>logic gates</strong>, or <strong>validation</strong>.</p>
+          </div>
+
+          <div id="worksheet-body" class="worksheet__body"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Creator - G Wheeler 2026</span>
+      <span>KRB colours: white, red and navy</span>
+      <span>Built for student practice and quick topic revision</span>
+    </footer>
+  </div>
+
+  <template id="question-template">
+    <article class="question-card">
+      <div class="question-card__top">
+        <div>
+          <p class="question-meta"></p>
+          <h3 class="question-title"></h3>
+        </div>
+        <div class="question-badges"></div>
+      </div>
+      <div class="question-body"></div>
+      <div class="mark-scheme" hidden>
+        <h4>Sample Answer / Mark Scheme</h4>
+        <div class="mark-scheme__content"></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
